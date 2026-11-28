@@ -162,7 +162,7 @@ func (m *Main) Layout() fyne.CanvasObject {
 		),
 		container.New(layout.NewGridLayout(2),
 			container.NewBorder(nil, nil, widget.NewLabel("UEC check interval:"), m.calculatedUECFreq, widget.NewSliderWithData(0, 255, m.uecCheckFreq)),
-			container.NewBorder(nil, nil, widget.NewLabel("REC check interval:"), m.calculatedRECFreq, widget.NewSliderWithData(0, 255, m.recCheckFreq)),
+			container.NewBorder(nil, nil, widget.NewLabel("REC check interval:"), m.calculatedRECFreq, widget.NewSliderWithData(1, 255, m.recCheckFreq)),
 		),
 		m.customValues,
 		container.New(layout.NewGridLayout(2), m.getBtn, m.setBtn),

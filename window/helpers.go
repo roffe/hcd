@@ -38,6 +38,22 @@ func CCalc(b []byte) string {
 	return fmt.Sprintf("hk-%s%s%d", str[4:8], str[0:4], val)
 }
 
+// recStopsSweep reports whether REC DID $45 data b has check interval 0. The REC
+// reloads its bulb check step timer from that byte, so 0 halts the check, and
+// trailer detection runs only at the end of a full pass of it.
+func recStopsSweep(b []byte) bool {
+	return len(b) == 6 && b[0] == 0
+}
+
+// recTrailerUndetectable reports whether REC DID $45 data b leaves trailer
+// detection on with no trailer lamp check to confirm a trailer: the turn check
+// (byte 2 bit 3, car and trailer turn signals) and the trailer brake, fog and
+// reverse checks (bits 7, 5, 4) all off. The REC only powers the trailer lamps
+// once one of those checks has passed.
+func recTrailerUndetectable(b []byte) bool {
+	return len(b) == 6 && b[2]&0x04 != 0 && b[2]&0xB8 == 0
+}
+
 func freqToSeconds(f float64) float64 {
 	return timePerTick * f / 1000
 }

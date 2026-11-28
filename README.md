@@ -40,8 +40,9 @@ The tool talks GMLAN diagnostics to both modules using
 | REC | `0x45` | Bulb check configuration, rear |
 
 Byte 0 of each configuration is the check interval in ticks of 14.5 ms
-(0 = checking off). Byte 1 (and byte 2 for rear turn signals) is a bit mask
-with one bit per light:
+(0 = checking off on the UEC; not allowed on the REC, see
+[Cars with a towbar](#cars-with-a-towbar)). Byte 1 (and byte 2 for rear turn
+signals) is a bit mask with one bit per light:
 
 | UEC byte 1 | Light | | REC byte 1 | Light |
 |-----------|-------|-|-----------|-------|
@@ -50,10 +51,26 @@ with one bit per light:
 | `0x20` | Low beams | | `0x20` | Stop lights |
 | `0x10` | High beams | | `0x10` | Reverse light |
 | `0x01` | Front turn signals | | `0x08` | License plate |
-| | | | byte 2 `0x08` | Rear turn signals |
+| | | | byte 2 `0x08` | Rear turn signals, car and trailer |
 
 A checked box in the UI means the check is enabled for that light; uncheck the
 lights you have converted to LED and save.
+
+### Cars with a towbar
+
+The REC only powers the trailer lights after it has detected a trailer, and it
+detects one through its bulb check: the towbar module reports a trailer plugged
+in, then at least one trailer lamp has to pass the check. So:
+
+- The REC check interval can't be 0. On the REC that does not turn checking
+  off, it stops the whole bulb check, and the trailer is never detected. The
+  tool refuses to save it.
+- The Turn checkbox also turns off the check of the trailer turn signals. If the
+  trailer brake, fog and reverse checks (REC byte 2 bits `0x80`, `0x20`,
+  `0x10`) are off as well, nothing is left to detect the trailer with, and the
+  tool asks before saving. On the Tech2, Body > Exterior Lighting and Horn >
+  Trailer Lights > Adjustments > "Show Trailer Bulb Outage" is the trailer brake
+  check (`0x80`): set it to Yes to keep trailer detection with Turn unchecked.
 
 ## Usage
 

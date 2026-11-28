@@ -182,6 +182,26 @@ func (m *Main) setStates() {
 		return
 	}
 
+	if recStopsSweep(m.recBytes) {
+		dialog.ShowError(errors.New("REC check interval 0 stops the REC bulb check completely,\nand trailer detection with it, so trailer lights never come on.\nSet it to 1 or more (factory is 139)."), m.Window) //lint:ignore ST1005 shown as a dialog
+		return
+	}
+
+	if recTrailerUndetectable(m.recBytes) {
+		dialog.ShowConfirm("Trailer lights",
+			"With Turn unchecked the REC has no trailer lamp left to check\n(the trailer brake, fog and reverse checks are off),\nso it never detects a trailer and the trailer lights stay off.\n\nFine if the car has no towbar. Save anyway?",
+			func(ok bool) {
+				if ok {
+					m.writeStates()
+				}
+			}, m.Window)
+		return
+	}
+
+	m.writeStates()
+}
+
+func (m *Main) writeStates() {
 	m.disableButtons()
 	defer m.enableButtons()
 
