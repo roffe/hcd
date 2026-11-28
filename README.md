@@ -76,10 +76,10 @@ in, then at least one trailer lamp has to pass the check. So:
 
 1. Connect your adapter to the car and turn the ignition on.
 2. Select your adapter (and COM port if it needs one) in the dropdowns.
-3. Press **Load configuration** — the current settings are read from the car
+3. Press **Get Configuration** — the current settings are read from the car
    and shown as checkboxes on the car photos.
 4. Uncheck the lights you want excluded from bulb monitoring.
-5. Press **Save configuration** to write the settings back.
+5. Press **Set Configuration** to write the settings back.
 
 You must load the configuration from the car before you can save — the tool
 only writes back values it has read, with your changes applied.

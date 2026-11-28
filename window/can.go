@@ -178,7 +178,7 @@ func (m *Main) setInternalRECState(data []byte) {
 
 func (m *Main) setStates() {
 	if !m.settingsLoaded {
-		dialog.ShowError(errors.New("Press \"Get configuration\" first"), m.Window)
+		dialog.ShowError(errors.New("Press \"Get Configuration\" first"), m.Window)
 		return
 	}
 
@@ -225,7 +225,7 @@ func (m *Main) writeStates() {
 	}
 
 	if len(m.uecBytes) < 4 || len(m.recBytes) != 6 || len(m.vin) == 0 || len(m.uecPWMBytes) < 2 {
-		dialog.ShowError(errors.New("Press \"Load configuration\" first"), m.Window) //lint:ignore ST1005 ignore this
+		dialog.ShowError(errors.New("Press \"Get Configuration\" first"), m.Window) //lint:ignore ST1005 ignore this
 		return
 	}
 
