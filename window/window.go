@@ -75,7 +75,10 @@ type Main struct {
 const (
 	prefsSelectedAdapterKey = "selectedAdapter"
 	prefsSelectedPortKey    = "selectedPort"
-	timePerTick             = 14.5
+	// A lamp is checked every interval x one 1 ms step per bulb check channel,
+	// plus measurement time: 14 channels on the UEC, 19 on the REC.
+	uecMsPerCount = 14.5
+	recMsPerCount = 19
 )
 
 func NewMainWindow() *Main {
@@ -182,7 +185,7 @@ func NewMainWindow() *Main {
 		if len(m.uecBytes) > 0 {
 			m.uecBytes[0] = byte(f)
 		}
-		if freq := freqToSeconds(f); freq > 0 {
+		if freq := freqToSeconds(f, uecMsPerCount); freq > 0 {
 			m.calculatedUECFreq.SetText(fmt.Sprintf("%.02fs", freq))
 		} else {
 			m.calculatedUECFreq.SetText("OFF")
@@ -200,7 +203,7 @@ func NewMainWindow() *Main {
 		if len(m.recBytes) > 0 {
 			m.recBytes[0] = byte(f)
 		}
-		if freq := freqToSeconds(f); freq > 0 {
+		if freq := freqToSeconds(f, recMsPerCount); freq > 0 {
 			m.calculatedRECFreq.SetText(fmt.Sprintf("%.02fs", freq))
 		} else {
 			m.calculatedRECFreq.SetText("OFF")

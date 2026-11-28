@@ -39,9 +39,12 @@ The tool talks GMLAN diagnostics to both modules using
 | UEC | `0x4D` | Bulb check configuration, front |
 | REC | `0x45` | Bulb check configuration, rear |
 
-Byte 0 of each configuration is the check interval in ticks of 14.5 ms
-(0 = checking off on the UEC; not allowed on the REC, see
-[Cars with a towbar](#cars-with-a-towbar)). Byte 1 (and byte 2 for rear turn
+Byte 0 of each configuration is the check interval. The module steps through
+its bulb check channels one at a time and waits byte 0 ms before each, so a
+light is checked about every 14.5 ms × byte 0 on the UEC (14 channels) and
+19 ms × byte 0 on the REC (19 channels), plus measurement time. 0 = checking
+off on the UEC; not allowed on the REC, see
+[Cars with a towbar](#cars-with-a-towbar). Byte 1 (and byte 2 for rear turn
 signals) is a bit mask with one bit per light:
 
 | UEC byte 1 | Light | | REC byte 1 | Light |

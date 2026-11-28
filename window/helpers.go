@@ -54,6 +54,6 @@ func recTrailerUndetectable(b []byte) bool {
 	return len(b) == 6 && b[2]&0x04 != 0 && b[2]&0xB8 == 0
 }
 
-func freqToSeconds(f float64) float64 {
-	return timePerTick * f / 1000
+func freqToSeconds(f, msPerCount float64) float64 {
+	return msPerCount * f / 1000
 }
